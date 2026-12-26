@@ -1,3 +1,4 @@
+import { pluginUrl } from "./pluginUrl";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
@@ -12,7 +13,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm text-muted-foreground">
           <a
-            href="https://chatgpt.com/plugins/plugins_6a8d4dc60bf081918a06094873890eb4"
+            href={pluginUrl}
             className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
           >
             Try OpsTruth in ChatGPT

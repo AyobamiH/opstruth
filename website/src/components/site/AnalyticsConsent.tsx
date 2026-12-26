@@ -1,3 +1,4 @@
+import { pluginUrl } from "./pluginUrl";
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { createMarketingAnalytics } from "@/lib/marketingAnalytics.mjs";
@@ -11,7 +12,7 @@ export function AnalyticsConsent() {
       measurementId: "G-55ENMEPB2Y",
       origin: "https://opstruth.io",
       paths: ["/", "/privacy", "/terms", "/support"],
-      pluginUrl: "https://chatgpt.com/plugins/plugins_6a8d4dc60bf081918a06094873890eb4",
+      pluginUrl,
       key: "opstruth-marketing-consent-v1",
     });
     let saved = false;
