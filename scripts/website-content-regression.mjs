@@ -23,6 +23,15 @@ const files = [
 
 const failures = [];
 
+const site = "website/src/components/site";
+if (!textFor(site + "/pluginUrl.ts").includes("https://chatgpt.com/plugins/plugin_asdk_app_6ac7fd26659081918b2c8145fbb424e5")) {
+  failures.push("Expected the verified OpsTruth Verification directory listing");
+}
+if (!textFor(site + "/SiteFooter.tsx").includes("href={pluginUrl}") ||
+    !textFor(site + "/AnalyticsConsent.tsx").includes("pluginUrl,")) {
+  failures.push("The footer and consent-based analytics must share the directory URL");
+}
+
 function textFor(relativePath) {
   return readFileSync(join(root, relativePath), "utf8");
 }
