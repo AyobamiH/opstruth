@@ -166,3 +166,35 @@ test("only a fixed campaign vocabulary is measured", () => {
   assert.equal(bad.events()[0][2].campaign_source, undefined);
   assert.ok(!JSON.stringify(bad.calls).includes("secret"));
 });
+
+const cliSearch = "?utm_source=threads&utm_medium=social&utm_content=verifier&utm_campaign=";
+const workCode = "OPSTRUTH-WORK-20261226-1010-V123456ABCDEF-THREADS";
+test("CLI review actions retain allowed campaigns after consent without message content", () => {
+  for (const campaign of [workCode, "OPSTRUTH-GEN-2026122610-10-A123456"]) {
+    const f = fixture({ search: cliSearch + campaign });
+    f.analytics.start();
+    f.click("https://proofandstate.com/contact");
+    assert.equal(f.events().length, 0);
+    f.analytics.choose(true);
+    f.click("https://proofandstate.com/contact");
+    f.click(
+      "mailto:hello@proofandstate.com?subject=OpsTruth%20-%20scoped%20software%20review&body=secret",
+    );
+    assert.deepEqual(
+      f
+        .events()
+        .slice(1)
+        .map((e) => e[2].interaction_type),
+      ["review_scope", "review_draft"],
+    );
+    for (const event of f.events()) assert.equal(event[2].discovery_campaign, campaign);
+    assert.ok(!JSON.stringify(f.calls).includes("secret"));
+  }
+});
+test("rejects ambiguous, mismatched and arbitrary campaign tags", () => {
+  for (const code of [workCode + "&utm_source=x", workCode.replace("THREADS", "X"), "secret"]) {
+    const f = fixture({ consent: "granted", search: cliSearch + code });
+    f.analytics.start();
+    assert.equal(f.events()[0][2].discovery_source, "unattributed");
+  }
+});

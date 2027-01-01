@@ -38,23 +38,41 @@ export function Community() {
               assumptions, secret exposure risk, runtime inputs, and what still needs a human
               decision.
             </p>
-          </section>
-          <section className="min-w-0 bg-surface p-5 sm:p-6">
-            <h3 className="font-mono text-sm text-foreground">Need more than a CLI report?</h3>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              Some AI-built websites, apps, and automations need a focused diagnostic review before
-              production changes. If the report shows risk you cannot interpret safely, open an
-              issue with the evidence and ask for the next narrow review.
-            </p>
             <a
               href="https://github.com/ayobamih/opstruth/issues"
-              target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm text-foreground transition-colors hover:text-status-pass"
+              className="mt-5 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
             >
-              Open an issue
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              Report a public bug without sensitive details
             </a>
+          </section>
+          <section id="release-review" className="min-w-0 scroll-mt-24 bg-surface p-5 sm:p-6">
+            <h3 className="font-mono text-sm text-foreground">Paid release or handover review</h3>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              The homepage loads. Does an enquiry reach your inbox? Choose one customer journey and
+              the version you need to accept. Proof &amp; State can agree a scope with you and
+              provide a review note showing what worked, what remains uncertain and the next check.
+            </p>
+            <a
+              href="https://proofandstate.com/contact"
+              rel="noreferrer"
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm underline underline-offset-4"
+            >
+              Read the review scope <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <p>
+              <a
+                href="mailto:hello@proofandstate.com?subject=OpsTruth%20-%20scoped%20software%20review&amp;body=Customer%20journey%3A%20%0D%0AVersion%3A%20%0D%0ADecision%20and%20deadline%3A%20%0D%0AWhere%20I%20found%20OpsTruth%20%28optional%29%3A%20"
+                className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+              >
+                Draft a private review enquiry
+              </a>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Opens your email app. You can also email hello@proofandstate.com with the subject
+              ?OpsTruth - scoped software review?. Leave out credentials, private code and personal
+              data.
+            </p>
           </section>
         </div>
       </div>
