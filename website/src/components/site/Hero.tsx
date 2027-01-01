@@ -51,6 +51,12 @@ export function Hero() {
             View on GitHub
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
+          <a
+            href="#release-review"
+            className="inline-flex min-h-11 items-center px-3 text-sm underline underline-offset-4"
+          >
+            Ask about a paid review
+          </a>
         </div>
 
         <div className="mt-12">

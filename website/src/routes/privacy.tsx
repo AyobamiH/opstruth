@@ -56,11 +56,12 @@ function Privacy() {
         <p>
           The website has no user accounts or contact form. With your permission, Google Analytics
           measures public-page visits, 90% scrolls and fixed product actions such as MCP, GitHub,
-          npm, release, Marketplace and ChatGPT directory clicks. It does not measure plugin
-          installs or activity inside ChatGPT. Analytics is blocked until you allow it; declining
-          leaves the website usable. You can withdraw permission using Analytics preferences on the
-          page. Browser Do Not Track and Global Privacy Control signals keep this optional
-          measurement disabled.
+          npm, release, Marketplace, ChatGPT directory, review scope and email draft clicks. It
+          records recognised campaign codes with those actions, never your email draft. It does not
+          measure plugin installs or activity inside ChatGPT. Analytics is blocked until you allow
+          it; declining leaves the website usable. You can withdraw permission using Analytics
+          preferences on the page. Browser Do Not Track and Global Privacy Control signals keep this
+          optional measurement disabled.
         </p>
         <p>
           We send fixed event labels, product/page groups and allowlisted discovery attribution,
@@ -81,10 +82,11 @@ function Privacy() {
           content.
         </p>
         <p>
-          If you open a GitHub issue, GitHub provides the publisher with the profile information and
-          content you choose to submit. That content remains on GitHub until it is removed through
-          GitHub's controls or by a repository maintainer. Do not include credentials, private
-          source code or unredacted evidence in a public issue.
+          A review link opens Proof &amp; State or your email app. Only send information you want
+          Proof &amp; State to receive. If you open a GitHub issue, GitHub provides the publisher
+          with the profile information and content you choose to submit. That content remains on
+          GitHub until it is removed through GitHub's controls or by a repository maintainer. Do not
+          include credentials, private source code or unredacted evidence in a public issue.
         </p>
       </PolicySection>
 

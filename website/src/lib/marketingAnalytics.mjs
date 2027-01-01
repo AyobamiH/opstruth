@@ -30,6 +30,21 @@ function attribution(search) {
   const source = params.get("utm_source");
   const campaign = params.get("utm_campaign");
   const medium = params.get("utm_medium");
+  // Only accept the two published CLI formats and a matching provider.
+  if (
+    medium === "social" &&
+    ["linkedin", "threads", "x"].includes(source) &&
+    params.get("utm_content") === "verifier" &&
+    ["utm_source", "utm_campaign", "utm_medium", "utm_content"].every(
+      (key) => params.getAll(key).length === 1,
+    )
+  ) {
+    const work = /^OPSTRUTH-WORK-20[0-9]{6}-[0-9]{4}-V[A-F0-9]{12}-(LINKEDIN|THREADS|X)$/.exec(
+      campaign,
+    );
+    const generated = /^OPSTRUTH-GEN-20[0-9]{8}-[0-9]{2}-[A-F0-9]{7}$/.test(campaign);
+    if (generated || work?.[1] === source.toUpperCase()) return { source, campaign, medium };
+  }
   if (
     source &&
     campaign &&
@@ -48,6 +63,14 @@ function classifyAction(href, origin, pluginUrl) {
   } catch {
     return null;
   }
+  if (
+    target.protocol === "mailto:" &&
+    target.pathname === "hello@proofandstate.com" &&
+    target.searchParams.get("subject") === "OpsTruth - scoped software review"
+  )
+    return { interactionType: "review_draft", outboundTarget: "proof_and_state_review" };
+  if (target.origin === "https://proofandstate.com" && target.pathname === "/contact")
+    return { interactionType: "review_scope", outboundTarget: "proof_and_state_review" };
   if (target.origin === origin) return null;
   const host = target.hostname.toLowerCase();
   const path = target.pathname;
